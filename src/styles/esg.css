@@ -1,0 +1,546 @@
+/* ESG 상세 페이지 */
+
+.esg-detail-page {
+  background: var(--white);
+}
+
+.esg-detail-content {
+  width: min(1180px, calc(100vw - 88px));
+}
+
+.esg-overview {
+  align-items: stretch;
+  border: 1px solid #dfe5df;
+  display: flex;
+  margin-bottom: 74px;
+  min-height: 430px;
+  position: relative;
+  overflow: hidden;
+}
+
+.esg-overview-copy {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px;
+  position: relative;
+  z-index: 2;
+  width: 50%;
+}
+
+.esg-overview-copy h3 {
+  color: var(--white);
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.34;
+  margin: 0 0 24px;
+}
+
+.esg-overview-copy ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 550px;
+}
+
+.esg-overview-copy li {
+  color: var(--white);
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+  padding-left: 18px;
+  position: relative;
+}
+
+.esg-overview-copy li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--white);
+}
+
+.esg-overview-copy li:last-child {
+  margin-bottom: 0;
+}
+
+.esg-overview-visual {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.esg-detail-lead {
+  align-items: center;
+  background: var(--forest-900);
+  color: var(--white);
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  margin-bottom: 48px;
+  overflow: hidden;
+  padding: 54px;
+}
+
+.esg-detail-lead p {
+  color: #8be18a;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.esg-detail-lead h3 {
+  font-size: 36px;
+  font-weight: 650;
+  line-height: 1.32;
+  margin: 0 0 22px;
+}
+
+.esg-detail-lead span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.esg-detail-lead img {
+  border-radius: 12px;
+  height: 320px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.esg-quality-lead {
+  background: #555;
+  color: var(--white);
+  margin: 0 auto 64px;
+  padding: 42px 48px;
+  text-align: center;
+}
+
+.esg-quality-lead p {
+  font-size: 20px;
+  line-height: 1.75;
+  margin: 0 auto;
+  max-width: 1120px;
+}
+
+.esg-quality-policy {
+  background: var(--neutral-50);
+  margin: 0 auto;
+  padding: 54px 46px;
+}
+
+.esg-quality-policy header {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.esg-quality-policy h3 {
+  color: var(--neutral-900);
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 0 0 26px;
+}
+
+.esg-quality-policy header p {
+  color: var(--neutral-800);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.esg-quality-policy ol {
+  color: var(--neutral-600);
+  display: grid;
+  gap: 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 26px;
+}
+
+.esg-quality-policy li::marker {
+  color: var(--neutral-900);
+  font-weight: 750;
+}
+
+.esg-quality-note {
+  color: var(--neutral-600);
+  font-size: 17px;
+  line-height: 1.75;
+  margin-top: 48px;
+}
+
+.esg-quality-note p,
+.esg-quality-closing {
+  margin: 0;
+}
+
+.esg-quality-note p + p {
+  margin-top: 12px;
+}
+
+.esg-quality-closing {
+  color: var(--neutral-500);
+  font-size: 17px;
+  line-height: 1.8;
+  margin-top: 58px;
+  text-align: center;
+}
+
+.esg-policy-figure {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.esg-policy-figure img {
+  height: auto;
+  width: 100%;
+}
+
+.esg-safety-figure img {
+  max-width: min(581px, 100%);
+}
+
+.esg-environment-figure img {
+  max-width: min(760px, 100%);
+}
+
+.esg-ethics-figure img {
+  max-width: min(980px, 100%);
+}
+
+.esg-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 5px;
+  margin-bottom: 60px;
+}
+
+.esg-pillar-row {
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.esg-pillar-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.esg-badge-env {
+  background: #153424;
+}
+
+.esg-badge-social {
+  background: #4c7e63;
+}
+
+.esg-badge-gov {
+  background: #0b291c;
+}
+
+.esg-badge-num {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.esg-badge-icon {
+  width: 24px;
+  height: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.esg-badge-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.esg-pillar-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid #dfe5df;
+  border-left: none;
+  padding: 32px 48px;
+}
+
+.esg-pillar-content {
+  flex: 1;
+}
+
+.esg-pillar-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.esg-badge-env + .esg-pillar-body .esg-pillar-title {
+  color: #153424;
+}
+
+.esg-badge-social + .esg-pillar-body .esg-pillar-title {
+  color: #4c7e63;
+}
+
+.esg-badge-gov + .esg-pillar-body .esg-pillar-title {
+  color: #0b291c;
+}
+
+.esg-pillar-details {
+  display: flex;
+  gap: 60px;
+}
+
+.esg-pillar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.esg-pillar-list li {
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--neutral-700);
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.4;
+}
+
+.esg-pillar-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.esg-badge-env + .esg-pillar-body .esg-pillar-list li::before {
+  background: #153424;
+}
+
+.esg-badge-social + .esg-pillar-body .esg-pillar-list li::before {
+  background: #4c7e63;
+}
+
+.esg-badge-gov + .esg-pillar-body .esg-pillar-list li::before {
+  background: #0b291c;
+}
+
+.esg-pillar-divider {
+  width: 1px;
+  height: 54px;
+  background: #dfe5df;
+  margin: 0 40px;
+  flex-shrink: 0;
+}
+
+.esg-pillar-right-graphic {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-400);
+}
+
+.esg-badge-env + .esg-pillar-body .esg-pillar-right-graphic {
+  color: #153424;
+  opacity: 0.85;
+}
+
+.esg-badge-social + .esg-pillar-body .esg-pillar-right-graphic {
+  color: #4c7e63;
+  opacity: 0.85;
+}
+
+.esg-badge-gov + .esg-pillar-body .esg-pillar-right-graphic {
+  color: #0b291c;
+  opacity: 0.85;
+}
+
+.esg-pillar-right-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .esg-overview {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .esg-overview-copy {
+    padding: 38px 32px;
+    width: 100%;
+  }
+
+  .esg-overview-visual {
+    position: relative;
+    inset: auto;
+    min-height: 280px;
+  }
+
+  .esg-overview-copy h3 {
+    color: var(--neutral-900);
+  }
+
+  .esg-overview-copy li {
+    color: var(--neutral-700);
+  }
+
+  .esg-overview-copy li::before {
+    color: var(--forest-500);
+  }
+
+  .esg-pillars {
+    gap: 8px;
+    margin-top: 15px;
+    margin-bottom: 48px;
+  }
+
+  .esg-pillar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .esg-pillar-badge {
+    width: 100%;
+    height: 54px;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+  }
+
+  .esg-badge-num {
+    font-size: 28px;
+    margin-bottom: 0;
+  }
+
+  .esg-badge-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .esg-pillar-body {
+    border-left: 1px solid #dfe5df;
+    border-top: none;
+    padding: 24px 28px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .esg-pillar-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .esg-pillar-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .esg-pillar-list {
+    gap: 8px;
+  }
+
+  .esg-pillar-list li {
+    font-size: 14px;
+  }
+
+  .esg-pillar-divider {
+    display: none;
+  }
+
+  .esg-pillar-right-graphic {
+    display: none;
+  }
+
+
+  .esg-detail-lead {
+    grid-template-columns: 1fr;
+  }
+
+  .esg-detail-lead {
+    padding: 34px;
+  }
+
+  .esg-quality-lead {
+    margin-bottom: 44px;
+    padding: 30px 28px;
+  }
+
+  .esg-quality-lead p {
+    font-size: 17px;
+  }
+
+  .esg-quality-policy {
+    padding: 42px 30px;
+  }
+
+}
+
+@media (max-width: 580px) {
+  .esg-detail-content {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .esg-overview {
+    margin-bottom: 52px;
+  }
+
+  .esg-overview-copy {
+    padding: 32px 24px;
+  }
+
+  .esg-overview-copy h3 {
+    font-size: 28px;
+  }
+
+  .esg-overview-copy li {
+    font-size: 14px;
+  }
+
+  .esg-overview-visual {
+    min-height: 220px;
+  }
+
+  .esg-quality-policy h3 {
+    font-size: 28px;
+  }
+
+  .esg-quality-policy ol,
+  .esg-quality-note,
+  .esg-quality-closing {
+    font-size: 15px;
+  }
+
+}

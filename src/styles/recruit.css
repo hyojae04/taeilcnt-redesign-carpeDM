@@ -1,0 +1,1279 @@
+/* 인재채용 상세 페이지 */
+
+.recruit-page {
+  background: var(--white);
+  min-height: 100vh;
+}
+
+.recruit-content {
+  background: var(--white);
+  min-height: 880px;
+  position: relative;
+}
+
+.recruit-content h1 {
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.recruit-guide,
+.recruit-job,
+.recruit-faq,
+.recruit-benefits,
+.recruit-process,
+.recruit-notice {
+  margin: 0 auto;
+  padding: 96px 0 120px;
+  width: min(1300px, calc(100vw - 240px));
+}
+
+.recruit-guide-heading {
+  margin-bottom: 54px;
+}
+
+.recruit-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 54px;
+}
+
+.recruit-faq-item {
+  position: relative;
+}
+
+.recruit-faq-item::after {
+  background: #e5e4df;
+  bottom: 0;
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.recruit-faq-item:first-child::before {
+  background: #e5e4df;
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.recruit-faq-question {
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--neutral-900);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 18px;
+  line-height: 1.5;
+  padding: 30px 12px;
+  position: relative;
+  text-align: left;
+  transition: background var(--motion-duration) ease, color var(--motion-duration) ease;
+  width: 100%;
+}
+
+.recruit-faq-question:hover {
+  background: rgba(47, 122, 95, 0.04);
+  color: var(--forest-600);
+}
+
+.recruit-faq-item.is-open .recruit-faq-question {
+  color: var(--forest-600);
+}
+
+.recruit-faq-qmark {
+  color: var(--forest-500);
+  flex-shrink: 0;
+  font-family: Inter, Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  width: 30px;
+}
+
+.recruit-faq-qtext {
+  flex: 1 1 auto;
+}
+
+.recruit-faq-icon {
+  align-items: center;
+  background: rgba(47, 122, 95, 0.08);
+  border-radius: 50%;
+  color: var(--forest-500);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 20px;
+  font-weight: 300;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 2px;
+  box-sizing: border-box;
+  text-align: center;
+  transition: background var(--motion-duration) ease, color var(--motion-duration) ease;
+  width: 32px;
+}
+
+.recruit-faq-question:hover .recruit-faq-icon {
+  background: rgba(47, 122, 95, 0.14);
+}
+
+.recruit-faq-item.is-open .recruit-faq-icon {
+  background: var(--forest-500);
+  color: var(--white);
+}
+
+.recruit-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-duration) ease, opacity var(--motion-duration) ease, visibility var(--motion-duration) ease;
+}
+
+.recruit-faq-item.is-open .recruit-faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.recruit-faq-answer-inner {
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  overflow: hidden;
+  padding: 0 12px 0;
+  transition: padding var(--motion-duration) ease;
+}
+
+.recruit-faq-item.is-open .recruit-faq-answer-inner {
+  padding: 0 12px 32px;
+}
+
+.recruit-faq-amark {
+  color: var(--forest-400);
+  flex-shrink: 0;
+  font-family: Inter, Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  width: 30px;
+}
+
+.recruit-faq-answer-inner p {
+  color: var(--neutral-700);
+  flex: 1 1 auto;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0;
+  padding-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .recruit-content {
+    min-height: 680px;
+  }
+  
+  .recruit-guide,
+  .recruit-job,
+  .recruit-faq,
+  .recruit-benefits,
+  .recruit-process,
+  .recruit-notice {
+    padding: 70px 0 86px;
+    width: var(--content);
+  }
+  
+  .recruit-guide-heading h2 {
+    font-size: 30px;
+  }
+  
+  .recruit-faq-question {
+    font-size: 17px;
+    gap: 14px;
+    padding: 26px 8px;
+  }
+  
+  .recruit-faq-qmark {
+    font-size: 20px;
+    width: 26px;
+  }
+  
+  .recruit-faq-icon {
+    height: 28px;
+    line-height: 28px;
+    width: 28px;
+  }
+  
+  .recruit-faq-answer-inner {
+    gap: 14px;
+    padding: 0 8px 26px;
+  }
+  
+  .recruit-faq-amark {
+    font-size: 20px;
+    width: 26px;
+  }
+  
+  .recruit-faq-answer-inner p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 580px) {
+  .recruit-guide,
+  .recruit-job,
+  .recruit-faq,
+  .recruit-benefits,
+  .recruit-process,
+  .recruit-notice {
+    padding: 58px 0 72px;
+  }
+  
+  .recruit-guide-heading {
+    margin-bottom: 36px;
+  }
+  
+  .recruit-guide-heading h2 {
+    font-size: 25px;
+  }
+  
+  .recruit-faq {
+    padding: 58px 0 72px;
+  }
+  
+  .recruit-faq-question {
+    font-size: 16px;
+    gap: 12px;
+    padding: 22px 0;
+  }
+  
+  .recruit-faq-qmark {
+    font-size: 18px;
+    width: 22px;
+  }
+  
+  .recruit-faq-icon {
+    font-size: 18px;
+    height: 26px;
+    line-height: 26px;
+    width: 26px;
+  }
+  
+  .recruit-faq-answer-inner {
+    gap: 12px;
+    padding: 0 0 22px;
+  }
+  
+  .recruit-faq-amark {
+    font-size: 18px;
+    width: 22px;
+  }
+  
+  .recruit-faq-answer-inner p {
+    font-size: 14px;
+  }
+}
+
+.recruit-system-intro-header,
+.recruit-benefits-intro-header {
+  margin-bottom: 48px;
+}
+
+.recruit-system-subtext,
+.recruit-benefits-subtext {
+  font-size: 18px;
+  color: var(--neutral-650);
+  line-height: 1.6;
+  margin: 0;
+  transition: color var(--motion-duration) ease, transform var(--motion-duration) ease;
+  display: inline-block;
+}
+
+
+.recruit-system-diagram-section {
+  margin-bottom: 80px;
+}
+
+.recruit-system-diagram {
+  display: grid;
+  grid-template-columns: 1fr 280px 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+
+.recruit-diagram-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.recruit-diagram-card {
+  background: var(--white);
+  border: 1px solid #dfe5df;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  transition: all var(--motion-duration) ease;
+}
+
+
+.recruit-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.recruit-card-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin: 0;
+}
+
+.recruit-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(47, 122, 95, 0.08);
+  color: var(--forest-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--motion-duration) ease, color var(--motion-duration) ease;
+}
+
+
+.recruit-diagram-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+.recruit-diagram-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recruit-center-circle-outer {
+  border: 1px dashed var(--forest-500);
+  padding: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recruit-center-circle {
+  width: 240px;
+  height: 240px;
+  background: var(--forest-700);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.recruit-circle-brand {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.recruit-circle-title {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.recruit-circle-desc {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 평가 및 보상제도 */
+.recruit-eval-reward-section {
+  margin-bottom: 80px;
+}
+
+.recruit-eval-reward-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.recruit-flow-section-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.recruit-flow-card {
+  display: flex;
+  flex-direction: row;
+  background: var(--white);
+  border: 1px solid #dfe5df;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.recruit-flow-side-banner {
+  width: 280px;
+  background: var(--forest-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 40px;
+}
+
+.recruit-flow-side-banner h3 {
+  color: var(--white);
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.recruit-flow-main-content {
+  flex: 1;
+  background: #f8f9fa;
+  padding: 48px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 평가제도 카드 내부 스타일 */
+.recruit-eval-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1.3fr;
+  grid-template-rows: auto auto;
+  column-gap: 32px;
+  row-gap: 24px;
+  align-items: center;
+  width: 100%;
+}
+
+.recruit-eval-system-title {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neutral-800);
+  margin: 0;
+  text-align: center;
+}
+
+.recruit-eval-use-header {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.recruit-eval-use-header h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neutral-800);
+  margin: 0;
+}
+
+.recruit-eval-use-header svg {
+  color: var(--forest-600);
+  flex-shrink: 0;
+}
+
+.recruit-eval-system-content {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.recruit-eval-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.recruit-eval-type-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.recruit-eval-type-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recruit-eval-plus-sign {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--forest-500);
+}
+
+.recruit-eval-equal-wrap {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recruit-eval-equal-box {
+  width: 44px;
+  height: 44px;
+  background: var(--forest-500);
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.recruit-eval-use-content {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.recruit-eval-use-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recruit-eval-use-list li {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.recruit-use-title {
+  font-weight: 700;
+  color: var(--neutral-800);
+  min-width: 36px;
+  position: relative;
+  margin-right: 8px;
+}
+
+.recruit-use-title::after {
+  content: " :";
+  position: absolute;
+  right: -2px;
+}
+
+.recruit-use-desc {
+  color: var(--neutral-600);
+  flex: 1;
+}
+
+/* 보상제도 카드 내부 스타일 */
+.recruit-reward-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.recruit-reward-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.recruit-reward-icon-wrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.recruit-reward-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neutral-800);
+  margin-bottom: 6px;
+}
+
+.recruit-reward-subtext {
+  font-size: 12px;
+  color: var(--neutral-500);
+  line-height: 1.4;
+  height: 34px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.recruit-reward-plus {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--forest-500);
+  margin: 0;
+}
+
+/* 하단 브랜드 슬로건 배너 */
+.recruit-quote-section {
+  margin-bottom: 40px;
+}
+
+.recruit-quote-banner {
+  background: linear-gradient(135deg, #10251a 0%, #081510 100%);
+  padding: 56px 40px;
+  text-align: center;
+  color: var(--white);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+}
+
+.recruit-quote-main {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.recruit-quote-sub {
+  font-size: 17px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* ==========================================================================
+   복리후생 (Benefits)
+   ========================================================================== */
+
+.recruit-benefit-banner-section {
+  margin-bottom: 48px;
+}
+
+.recruit-benefit-banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid #dfe5df;
+  border-left: 4px solid var(--forest-600);
+  background: #f4f6f4;
+  padding: 24px 32px;
+  border-radius: 0 4px 4px 0;
+}
+
+.recruit-benefit-banner-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--white);
+  border-radius: 50%;
+  color: var(--forest-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  flex-shrink: 0;
+}
+
+.recruit-benefit-banner-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.recruit-benefit-banner p {
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--neutral-900);
+  margin: 0;
+}
+
+.recruit-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.recruit-benefit-card {
+  background: var(--white);
+  border: 1px solid #dfe5df;
+  padding: 36px 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  transition: all var(--motion-duration) ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+
+.recruit-benefit-card-icon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--forest-50, #edf5ef);
+  color: var(--forest-600);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: all var(--motion-duration) ease;
+}
+
+.recruit-benefit-card-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.recruit-benefit-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin: 0 0 12px;
+}
+
+.recruit-benefit-card p {
+  font-size: 15px;
+  color: #7d7b6e;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   채용가이드 (Recruitment Guide)
+   ========================================================================== */
+
+.recruit-section-title {
+  color: var(--neutral-900);
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+.recruit-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 3px;
+  background: var(--forest-500);
+}
+
+.recruit-process-section {
+  margin-bottom: 80px;
+}
+
+.recruit-process-circles-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.recruit-process-step-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.recruit-process-step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.recruit-step-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--forest-500);
+  background: var(--white);
+  color: var(--forest-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: all var(--motion-duration) ease;
+}
+
+.recruit-process-step-node.is-final .recruit-step-circle {
+  background: var(--forest-900);
+  border-color: var(--forest-900);
+  color: var(--white);
+}
+
+
+.recruit-step-circle svg {
+  width: 28px;
+  height: 28px;
+}
+
+.recruit-step-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.recruit-step-num {
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest-500);
+  margin-bottom: 4px;
+}
+
+.recruit-step-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin: 0 0 6px;
+}
+
+.recruit-step-info p {
+  font-size: 14px;
+  color: var(--neutral-500);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.recruit-process-step-arrow {
+  color: var(--neutral-300);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 58px;
+}
+
+/* 직무소개 */
+.recruit-job-section {
+  margin-bottom: 60px;
+}
+
+.recruit-job-section-header {
+  margin-bottom: 8px;
+}
+
+.recruit-job-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 1px solid #dfe5df;
+  background: #f8f9f8;
+  margin-bottom: 32px;
+}
+
+.recruit-job-tabs button {
+  background: transparent;
+  border: none;
+  border-right: 1px solid #dfe5df;
+  padding: 16px 8px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--neutral-700);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--motion-duration) ease;
+}
+
+.recruit-job-tabs button:last-child {
+  border-right: none;
+}
+
+.recruit-job-tabs button.is-active,
+.recruit-job-tabs button:hover {
+  background: var(--forest-900);
+  color: var(--white);
+}
+
+.recruit-job-detail-box {
+  display: flex;
+  border: 1px solid #dfe5df;
+  background: var(--white);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+}
+
+.recruit-job-detail-media {
+  width: 380px;
+  flex-shrink: 0;
+  background: #f4f6f4;
+}
+
+.recruit-job-detail-content {
+  flex: 1;
+  padding: 48px;
+}
+
+.recruit-job-detail-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin: 0 0 12px;
+}
+
+.recruit-job-detail-desc {
+  font-size: 16px;
+  color: var(--neutral-600);
+  line-height: 1.65;
+  margin: 0 0 36px;
+}
+
+.recruit-job-detail-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.recruit-job-col {
+  border-top: 1px solid #dfe5df;
+  padding-top: 20px;
+}
+
+.recruit-job-col-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--forest-600);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.recruit-job-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recruit-job-col li {
+  font-size: 15px;
+  color: var(--neutral-700);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+
+.recruit-job-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  background: var(--forest-500);
+  border-radius: 50%;
+}
+
+.recruit-job-subgroups {
+  display: grid;
+  gap: 34px;
+}
+
+.recruit-job-subgroup {
+  display: grid;
+  gap: 18px;
+}
+
+.recruit-job-subgroup + .recruit-job-subgroup {
+  border-top: 1px solid #dfe5df;
+  padding-top: 30px;
+}
+
+.recruit-job-subgroup h4 {
+  color: var(--forest-700);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ==========================================================================
+   반응형 미디어 쿼리 (Responsive Styles)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .recruit-system-diagram {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .recruit-diagram-center {
+    order: -1;
+  }
+
+  .recruit-benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recruit-job-detail-box {
+    flex-direction: column;
+  }
+
+  .recruit-job-detail-media {
+    width: 100%;
+    height: 240px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .recruit-process-circles-flow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .recruit-process-step-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .recruit-process-step-node {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .recruit-process-step-arrow {
+    transform: rotate(90deg);
+    margin-bottom: 0;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .recruit-job-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .recruit-job-tabs button {
+    border-right: 1px solid #dfe5df;
+    border-bottom: 1px solid #dfe5df;
+  }
+
+  .recruit-job-tabs button:nth-child(4n) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .recruit-flow-card {
+    flex-direction: column;
+  }
+
+  .recruit-flow-side-banner {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .recruit-flow-side-banner h3 {
+    font-size: 24px;
+  }
+
+  .recruit-flow-main-content {
+    padding: 32px 20px;
+  }
+
+  .recruit-eval-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    row-gap: 20px;
+  }
+
+  .recruit-eval-system-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .recruit-eval-system-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .recruit-eval-equal-wrap {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .recruit-eval-equal-box {
+    transform: rotate(90deg);
+  }
+
+  .recruit-eval-use-header {
+    grid-column: 1;
+    grid-row: 4;
+    justify-content: center;
+    border-top: 1px dashed #dfe5df;
+    padding-top: 20px;
+    margin: 0;
+  }
+
+  .recruit-eval-use-content {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .recruit-eval-use-list {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .recruit-quote-banner {
+    padding: 40px 24px;
+  }
+
+  .recruit-quote-main {
+    font-size: 20px;
+  }
+
+  .recruit-quote-sub {
+    font-size: 15px;
+  }
+
+  .recruit-benefit-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .recruit-benefit-banner p {
+    font-size: 16px;
+  }
+
+  .recruit-job-detail-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .recruit-job-detail-content {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .recruit-eval-reward-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .recruit-reward-body {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 8px;
+    gap: 4px;
+  }
+
+  .recruit-reward-item {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .recruit-reward-icon-wrap {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+  }
+
+  .recruit-reward-icon-wrap svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .recruit-reward-label {
+    font-size: 13px;
+  }
+
+  .recruit-reward-plus {
+    height: 56px;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .recruit-reward-subtext {
+    font-size: 10px;
+    height: auto;
+  }
+
+  .recruit-benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recruit-job-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recruit-job-tabs button:nth-child(2n) {
+    border-right: none;
+  }
+
+  .recruit-job-tabs button:last-child {
+    grid-column: span 2;
+    border-right: none;
+  }
+}
