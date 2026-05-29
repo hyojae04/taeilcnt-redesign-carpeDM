@@ -221,6 +221,19 @@ export default function ArticleDirectory({ articles, title, variant = 'news', in
               </button>
             ))}
           </div>
+          <div className="article-category-select-wrap">
+            <select
+              value={activeCategory}
+              onChange={(e) => handleCategoryClick(e.target.value)}
+              aria-label={`${title} 카테고리 선택`}
+            >
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
           <label className="article-search-field">
             <span>검색어</span>
             <input
@@ -273,7 +286,7 @@ export default function ArticleDirectory({ articles, title, variant = 'news', in
 
           <div className="article-split-right">
             {rightCategoryArticlesMap.map(({ category, list }) => (
-              <div key={category} className="article-split-right-section">
+              <div key={category} className="article-split-right-section" data-category={category}>
                 <h3 className="split-section-title" onClick={() => handleCategoryClick(category)}>
                   {category}
                 </h3>

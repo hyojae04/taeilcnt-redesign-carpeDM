@@ -72,6 +72,19 @@ export default function RecruitGuideIntro() {
             </button>
           ))}
         </div>
+        <div className="recruit-job-select-wrap">
+          <select
+            value={activeJob}
+            onChange={(e) => setActiveJob(e.target.value)}
+            aria-label="직무 선택"
+          >
+            {jobItems.map((job) => (
+              <option key={job} value={job}>
+                {job}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {/* Job Details Box */}
         <div className="recruit-job-detail-box">

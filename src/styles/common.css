@@ -1041,9 +1041,9 @@ video {
   bottom: -1px;
   content: '';
   height: 3px;
-  left: 64px;
+  left: 32px;
   position: absolute;
-  right: 64px;
+  right: 32px;
 }
 
 .detail-tabs a.is-active {
